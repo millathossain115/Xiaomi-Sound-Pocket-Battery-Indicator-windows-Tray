@@ -184,3 +184,9 @@ While optimized specifically for the **Xiaomi Sound Pocket**, this monitor also 
 ## 📄 License
 
 This project is open-source and licensed under the [MIT License](LICENSE).
+
+---
+
+## 👨‍💻 Built By
+
+Built by **[Millat Hossain](https://www.millathossain.me/)**
