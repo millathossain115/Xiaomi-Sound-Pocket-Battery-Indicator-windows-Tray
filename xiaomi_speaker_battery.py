@@ -165,7 +165,7 @@ class XiaomiBatteryMonitor:
             key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, CONFIG_REG_KEY, 0, winreg.KEY_READ)
             val, _ = winreg.QueryValueEx(key, "IconStyle")
             winreg.CloseKey(key)
-            if val in ("gauge", "speaker", "waves", "brackets", "topbar", "clean"):
+            if val in ("gauge", "speaker", "waves", "brackets", "audio_disc", "topbar", "clean"):
                 return val
         except Exception:
             pass
@@ -295,8 +295,10 @@ class XiaomiBatteryMonitor:
 
     def generate_icon(self, percentage, connected, is_wired=False, blink_dim=False):
         """Generate icon based on the user's currently selected style."""
-        scale = 4
-        buf_size = self.tray_size * scale
+        self.tray_size = self._get_native_tray_size()
+        supersample = 4
+        buf_size = self.tray_size * supersample
+        scale = buf_size / 20.0  # Virtual 20x20 grid scaled to any native tray_size
         img = Image.new('RGBA', (buf_size, buf_size), (0, 0, 0, 0))
         draw = ImageDraw.Draw(img)
 
